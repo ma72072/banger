@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Provider - Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-theme">
+    <div class="container">
+        <!-- Header / Navigation -->
+        <header class="header">
+            <h1>Recipe Provider</h1>
+            <nav aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="upload.html" class="nav-link">Upload</a>
+                <button id="logoutBtn" class="nav-link">Logout</button>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+            </nav>
+        </header>
+
+        <!-- Main Profile Section -->
+        <main class="profile-main">
+            <!-- User Info -->
+            <section id="userInfo" class="user-info">
+                <h2>Mannan</h2>
+                <p><strong>Email:</strong> foodie@123.com</p>
+            </section>
+
+            <!-- Favorites Recipes -->
+            <section class="favorites-list">
+                <h3>Your Favorites</h3>
+                <div id="favoritesGrid" class="recipes-grid">
+                    <div class="recipe-card">
+                        <img src="https://www.vegrecipesofindia.com/wp-content/uploads/2020/01/paneer-butter-masala-5.jpg" alt="Paneer Butter Masala">
+                        <h3>Paneer Butter Masala</h3>
+                        <p><strong>Cuisine:</strong> Indian</p>
+                        <p>A creamy North Indian curry made with paneer and tomato gravy.</p>
+                        <p><strong>Ingredients:</strong>Paneer, Tomato, Cream, Butter, Spices</p>
+                        <button class="view-btn">View Recipe</button>
+                    </div>
+                    <div class="recipe-card">
+                        <img src="https://authenticroyal.com/wp-content/uploads/2024/10/royal-rice-may-220461.jpg" alt="Chicken Biryani">
+                        <h3>Chicken Biryani</h3>
+                        <p><strong>Cuisine:</strong> Indian</p>
+                        <p>Fragrant basmati rice layered with spicy chicken curry, slow-cooked for perfect flavor.</p>
+                        <p><strong>Ingredients:</strong> PBasmati Rice, Chicken, Saffron, Spices, Yogurt</p>
+                        <button class="view-btn">View Recipe</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2023 Recipe Provider. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Inline Script to Handle Theme Toggle -->
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // Load saved theme from localStorage
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            body.className = savedTheme;
+            themeToggle.textContent = savedTheme === 'dark-theme' ? '☀️' : '🌙';
+        }
+
+        // Theme toggle click
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light-theme')) {
+                body.classList.replace('light-theme', 'dark-theme');
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark-theme');
+            } else {
+                body.classList.replace('dark-theme', 'light-theme');
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light-theme');
+            }
+        });
+
+        // Logout button
+        logoutBtn.addEventListener('click', () => {
+            alert('Logged out successfully!');
+            // You can redirect to login page if needed
+            // window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

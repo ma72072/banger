@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Provider - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-theme">
+    <div class="container">
+        <header class="header">
+            <h1>Recipe Provider</h1>
+            <nav aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="upload.html" class="nav-link">Upload</a>
+                <a href="profile.html" class="nav-link">Profile</a>
+            </nav>
+        </header>
+
+        <main class="login-main">
+            <!-- Login Form -->
+            <form id="loginForm" class="login-form">
+                <h2>Welcome! Please Login</h2>
+                <label for="name">Name:</label>
+                <input type="text" id="name" placeholder="Enter your name" required aria-required="true">
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" placeholder="Enter your email" required aria-required="true">
+
+                <label for="mobile">Mobile Number:</label>
+                <input type="tel" id="mobile" placeholder="Enter mobile number" maxlength="10" required aria-required="true">
+
+                <button type="submit">Send OTP</button>
+            </form>
+
+            <!-- OTP Form -->
+            <form id="otpForm" class="otp-form" style="display: none;">
+                <h2>Verify OTP</h2>
+                <p>Enter the 4-digit OTP sent to your mobile.</p>
+                <input type="text" id="otp" maxlength="4" placeholder="Enter OTP" required aria-required="true">
+                <button type="submit">Verify</button>
+                <button type="button" id="resendOtp">Resend OTP</button>
+            </form>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Recipe Provider. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

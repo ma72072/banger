@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Provider - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-theme">
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Recipe Provider</h1>
+            <nav>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="upload.html" class="nav-link">Upload Recipe</a>
+                <a href="profile.html" class="nav-link">Profile</a>
+                <a href="#" id="logoutBtn" class="nav-link">Logout</a>
+            </nav>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">🌙</button>
+        </header>
+
+   
+            <!-- Search Section -->
+            <div class="search-section">
+                <input type="text" id="searchInput" placeholder="Search by title or description...">
+                <select id="cuisineFilter">
+                    <option value="">All Cuisines</option>
+                    <option value="Italian">Italian</option>
+                    <option value="Indian">Indian</option>
+                    <option value="Mexican">Mexican</option>
+                    <option value="Chinese">Chinese</option>
+                </select>
+                <input type="text" id="ingredientFilter" placeholder="Filter by ingredient...">
+                <button id="searchBtn" class="search-btn">Search</button>
+            </div>
+
+            <!-- Recipe Cards Grid -->
+            <div id="recipesGrid" class="recipes-grid"></div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2023 Recipe Provider. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+    
+
+</body>
+</html>

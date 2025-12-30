@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recipe Provider - Upload Recipe</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-theme">
+<div class="container">
+    <!-- Header -->
+    <header class="header">
+        <h1>Recipe Provider</h1>
+        <nav aria-label="Main navigation">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="profile.html" class="nav-link">Profile</a>
+            <button id="logoutBtn" class="nav-link">Logout</button>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+        </nav>
+    </header>
+
+    <!-- Main Upload Form -->
+    <main class="upload-main">
+        <form id="uploadForm" class="upload-form" novalidate>
+            <h2>Upload New Recipe</h2>
+            
+            <label for="title">Title:</label>
+            <input type="text" id="title" name="title" placeholder="Recipe title" required>
+
+            <label for="image">Image:</label>
+            <input type="file" id="image" name="image" accept="image/*">
+            <img id="imagePreview" class="image-preview" alt="Preview" style="display: none; max-width: 200px; margin-top: 10px;">
+
+            <label for="cuisine">Cuisine:</label>
+            <select id="cuisine" name="cuisine" required>
+                <option value="">Select Cuisine</option>
+                <option value="Italian">Italian</option>
+                <option value="Indian">Indian</option>
+                <option value="Mexican">Mexican</option>
+                <option value="Chinese">Chinese</option>
+                
+            </select>
+
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" rows="4" placeholder="Describe your recipe..." required></textarea>
+
+            <fieldset id="ingredientsSection">
+                <legend>Ingredients</legend>
+                <div class="dynamic-field">
+                    <input type="text" name="ingredient[]" class="ingredient" placeholder="e.g., 2 cups flour" required>
+                    <button type="button" class="remove-field">×</button>
+                </div>
+                <button type="button" id="addIngredient">Add Ingredient</button>
+            </fieldset>
+
+            <fieldset id="stepsSection">
+                <legend>Steps</legend>
+                <div class="dynamic-field">
+                    <input type="text" name="step[]" class="step" placeholder="e.g., Mix ingredients" required>
+                    <button type="button" class="remove-field">×</button>
+                </div>
+                <button type="button" id="addStep">Add Step</button>
+            </fieldset>
+
+            <label for="nutrition">Nutrition Facts (JSON or text):</label>
+            <textarea id="nutrition" name="nutrition" placeholder='e.g., {"calories": 500, "protein": "20g"}' required></textarea>
+
+            <button type="submit">Upload Recipe</button>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2023 Recipe Provider. All rights reserved.</p>
+    </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+        body.className = savedTheme;
+        themeToggle.textContent = savedTheme === 'dark-theme' ? '☀️' : '🌙';
+    }
+
+    themeToggle.addEventListener('click', () => {
+        if (body.classList.contains('light-theme')) {
+            body.classList.replace('light-theme', 'dark-theme');
+            themeToggle.textContent = '☀️';
+            localStorage.setItem('theme', 'dark-theme');
+        } else {
+            body.classList.replace('dark-theme', 'light-theme');
+            themeToggle.textContent = '🌙';
+            localStorage.setItem('theme', 'light-theme');
+        }
+    });
+
+    // Image Preview
+    const imageInput = document.getElementById('image');
+    const imagePreview = document.getElementById('imagePreview');
+    imageInput.addEventListener('change', function () {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                imagePreview.src = e.target.result;
+                imagePreview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            imagePreview.style.display = 'none';
+        }
+    });
+
+    // Dynamic Fields
+    function setupDynamicFields(addBtnId, containerId, inputClass) {
+        const addBtn = document.getElementById(addBtnId);
+        const container = document.getElementById(containerId);
+
+        addBtn.addEventListener('click', () => {
+            const newField = document.createElement('div');
+            newField.className = 'dynamic-field';
+            newField.innerHTML = `
+                <input type="text" name="${inputClass}[]" class="${inputClass}" placeholder="Enter ${inputClass}" required>
+                <button type="button" class="remove-field">×</button>
+            `;
+            container.appendChild(newField);
+        });
+
+        container.addEventListener('click', e => {
+            if (e.target.classList.contains('remove-field')) {
+                e.target.parentElement.remove();
+            }
+        });
+    }
+
+    setupDynamicFields('addIngredient', 'ingredientsSection', 'ingredient');
+    setupDynamicFields('addStep', 'stepsSection', 'step');
+
+    // -------------------- Recipe Upload --------------------
+    const uploadForm = document.getElementById('uploadForm');
+
+    uploadForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const title = document.getElementById('title').value;
+        const cuisine = document.getElementById('cuisine').value;
+        const description = document.getElementById('description').value;
+        const nutrition = document.getElementById('nutrition').value;
+
+        const ingredients = Array.from(document.querySelectorAll('.ingredient')).map(i => i.value);
+        const steps = Array.from(document.querySelectorAll('.step')).map(s => s.value);
+
+        // Handle image as base64
+        let imageBase64 = '';
+        if (imageInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                imageBase64 = e.target.result;
+                saveRecipe();
+            };
+            reader.readAsDataURL(imageInput.files[0]);
+        } else {
+            saveRecipe();
+        }
+
+        function saveRecipe() {
+            const newRecipe = { title, cuisine, description, ingredients, steps, nutrition, image: imageBase64 };
+            
+            // Save in localStorage
+            let recipes = JSON.parse(localStorage.getItem('recipes') || '[]');
+            recipes.push(newRecipe);
+            localStorage.setItem('recipes', JSON.stringify(recipes));
+
+            alert('Recipe uploaded successfully!');
+            uploadForm.reset();
+            imagePreview.style.display = 'none';
+        }
+    });
+});
+</script>
+</body>
+</html>

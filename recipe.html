@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Provigation">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="upload.html" class="nav-link">Upload</a>
+                <a href="profile.html" class="nav-link">Profile</a>
+                <button id="logoutBtn" class="nav-link">Logout</button>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+            </nav>
+        </header>
+
+        <main class="recipe-main">
+            <article id="recipeDetails" class="recipe-details">
+                <!-- Populated by JS based on query param (e.g., ?id=1) -->
+            </article>
+der - Recipe Details</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-theme">
+    <div class="container">
+        <header class="header">
+            <h1>Recipe Provider</h1>
+            <nav aria-label="Main navi
+            <section class="comments-section">
+                <h3>Comments</h3>
+                <form id="commentForm">
+                    <textarea id="commentText" placeholder="Add a comment..." required aria-required="true"></textarea>
+                    <button type="submit">Post Comment</button>
+                </form>
+                <div id="commentsList"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2023 Recipe Provider. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
